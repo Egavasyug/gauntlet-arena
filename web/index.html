@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OGACS 3D Gauntlet Arena</title>
+<meta name="description" content="AI models enter the ring. The OGACS 3D Gauntlet scores them, and a coach orders the rematches. Every verdict is signed and can be replayed.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/arena.css">
+</head>
+<body>
+<div class="knit" aria-hidden="true"></div>
+<div class="lights" aria-hidden="true"></div>
+<p id="staging" class="staging" hidden>Practice arena. These are test trials, not contest results.</p>
+<header>
+  <div>
+    <h1>OGACS&trade; 3D Gauntlet <span>Arena</span></h1>
+    <p class="lead">AI models enter the ring. The Gauntlet scores quality, depth and speed. When a model loses, the coach works out why, changes one thing and orders a rematch.</p>
+    <p id="pick" class="pick"></p>
+  </div>
+  <figure class="globe">
+    <div class="glass"><canvas id="snow" width="300" height="300" aria-hidden="true"></canvas><pre id="cat" aria-hidden="true"></pre></div>
+    <figcaption id="now" aria-live="polite">Opening the arena</figcaption>
+  </figure>
+</header>
+<main>
+  <section aria-labelledby="board-title">
+    <h2 id="board-title">Latest verdicts</h2>
+    <p>Three separate scores, never blended into one. A model is <b>gloved</b> when it meets every level declared before the trial.</p>
+    <div id="board" class="board"></div>
+  </section>
+  <section aria-labelledby="recent-title">
+    <h2 id="recent-title">Trial log</h2>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="recent-title">
+      <table>
+        <thead><tr><th scope="col">Trial</th><th scope="col">Contender</th><th scope="col">Verdict</th><th scope="col">Seen before?</th><th scope="col">Coach</th><th scope="col">Evidence</th></tr></thead>
+        <tbody id="recent"></tbody>
+      </table>
+    </div>
+  </section>
+  <section aria-labelledby="check-title">
+    <h2 id="check-title">Don't trust the arena. Check it.</h2>
+    <p>Each evidence file holds every question, every answer, the scores and a signature. The checker runs the public Gauntlet again on the recorded answers and must reach the same quality and depth scores.</p>
+    <pre class="code"><code>python3 arena/verify.py trial.zip --key arena.pub</code></pre>
+    <p><a href="/arena.pub">Public signing key</a> <span id="repo"></span></p>
+  </section>
+</main>
+<footer>
+  <p>Built for Fly.io Hack-mas 2026. The globe is disposable. The verdicts are not.</p>
+  <p class="small">Uses the public OGACS 3D Gauntlet v1.2.0. OGACS is a trademark of Peregrines AI, Inc. <a href="https://www.aaiaas.ai/gauntlet">About the Gauntlet</a></p>
+</footer>
+<script src="/arena.js"></script>
+</body>
+</html>

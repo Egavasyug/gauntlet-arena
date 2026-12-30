@@ -1,0 +1,57 @@
+{
+  "name": "OGACS 3D Gauntlet (public black-box definition)",
+  "version": "1.0",
+  "test_version": "test-2",
+  "status": "patent pending",
+  "trademark": "OGACS is a trademark of Peregrines AI, Inc. This file describes what the public Gauntlet measures and how any stranger can run it as a black box against an OpenAI-compatible endpoint. It discloses no internal systems.",
+  "axes": [
+    {
+      "id": "quality_contract",
+      "label": "Quality x contract compliance",
+      "question": "Does output satisfy the specified contract, not vibes?",
+      "probes": 4,
+      "pass_rule": "fraction of probes whose reply parses as JSON with exactly the required fields and types"
+    },
+    {
+      "id": "context_depth",
+      "label": "Context depth at 256K",
+      "question": "Does fidelity survive the long tail?",
+      "probes": 3,
+      "pass_rule": "fraction of needle probes recalled exactly at the requested context size"
+    },
+    {
+      "id": "speed_envelope",
+      "label": "Speed x VRAM envelope",
+      "question": "Does it stay inside the hardware you actually own?",
+      "probes": 2,
+      "pass_rule": "median generated tokens/sec over the probe set (midpoint of the two speed probes), reported against the runner-declared envelope"
+    }
+  ],
+  "scoring": {
+    "composite": "none on purpose - the Gauntlet is 3D: report the vector (quality, depth, speed), never a single blended score",
+    "execution_order": "fast smoke first (defaults below); full Gauntlet on winners only",
+    "narrow_helpers": "a helper model (reranker, router, small classifier) is judged on its own axis and may skip the others",
+    "glove_test": "a stack is 'gloved' when each axis it claims meets the level the runner declared before the run",
+    "glove_thresholds": "default thresholds: quality_contract score >= 0.75 and context_depth score >= 0.67, plus speed inside the declared --min-tps envelope; per-run override with --min-quality/--min-depth; --declare-vram-mb is self-reported and disclosed, not verified"
+  },
+  "defaults": {
+    "smoke_context_chars_per_probe": 240000,
+    "full_context_token_window": 262144,
+    "full_prompt_headroom_tokens": 8192,
+    "token_rate_fallback_tokens_per_char": 0.5,
+    "approx_tokens_note": "full depth probes are sized from a measured tokens-per-char calibration so the prompt stays inside the 262144-token window with completion headroom; if the server omits prompt_tokens the runner uses 0.5 tokens per char and records that the rate is an estimate",
+    "speed_probe_completion_tokens": 600,
+    "timeout_seconds": 180,
+    "temperature": 0
+  },
+  "worked_example_command": "python3 gauntlet.py --base-url http://127.0.0.1:8000/v1 --model example-model --full --min-tps 25 --declare-vram-mb 24576",
+  "worked_example_result": {
+    "model": "example-model",
+    "declared_envelope": { "vram_mb": 24576, "min_tps": 25 },
+    "quality_contract": { "pass": 4, "probes": 4, "score": 1.0 },
+    "context_depth": { "pass": 2, "probes": 3, "score": 0.67, "context_chars": 1000000 },
+    "speed_envelope": { "median_tps": 41.3, "probes": 2, "inside_declared": true },
+    "gloved": true,
+    "note": "example output only; numbers from a local run of a small open model"
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "defaults": {
+    "context_chars": 12000, "timeout": 170, "trial_timeout": 900, "max_total_tokens": 100000, "min_tps": 25, "no_think": true,
+    "base_url": "http://127.0.0.1:11434/v1",
+    "serve": ["env", "OLLAMA_MODELS=/home/sprite/contender/models", "OLLAMA_HOST=127.0.0.1:11434", "OLLAMA_CONTEXT_LENGTH={window}", "/home/sprite/contender/bin/ollama", "serve"]
+  },
+  "contenders": [
+    {"name": "qwen3-1.7b", "label": "Qwen3 1.7B", "model": "qwen3:1.7b", "windows": [2048, 4096, 8192],
+     "price_per_million": {"in": 0, "out": 0, "basis": "runs inside the ring; Fly bills the compute separately"}},
+    {"name": "qwen3-0.6b", "label": "Qwen3 0.6B", "model": "qwen3:0.6b", "windows": [2048, 4096, 8192],
+     "price_per_million": {"in": 0, "out": 0, "basis": "runs inside the ring; Fly bills the compute separately"}}
+  ],
+  "ring": {"template": "arena-ring", "grants": true},
+  "daily_trials": 12,
+  "github": {}
+}

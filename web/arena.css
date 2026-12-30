@@ -1,0 +1,46 @@
+/* An ugly sweater, on purpose: cream yarn, loud red and green, stitched borders. */
+:root { --cream:#fff4dc; --red:#a3122a; --green:#0b4a32; --night:#082a20; --ink:#23160f; --gold:#f3b63a; }
+* { box-sizing:border-box; }
+body { margin:0; color:var(--cream); background:var(--green); font:17px/1.5 ui-rounded, "Trebuchet MS", system-ui, sans-serif;
+  background-image:radial-gradient(ellipse 5px 8px at 6px 8px, #0f5a3e 60%, transparent 62%), radial-gradient(ellipse 5px 8px at 14px 8px, #0d5339 60%, transparent 62%);
+  background-size:16px 14px; }
+.knit { height:42px; background:
+  conic-gradient(from 135deg at 50% 0, var(--red) 90deg, transparent 0) 0 0/28px 21px repeat-x,
+  conic-gradient(from -45deg at 50% 100%, var(--gold) 90deg, transparent 0) 0 21px/28px 21px repeat-x, var(--cream); }
+/* A string of bulbs that blink in turn, unless the visitor asks for less motion. */
+.lights { height:22px; background:
+  radial-gradient(circle at 14px 11px, #ff4d5e 6px, transparent 7px) 0 0/84px 22px, radial-gradient(circle at 42px 11px, #ffd84d 6px, transparent 7px) 0 0/84px 22px,
+  radial-gradient(circle at 70px 11px, #5ec8ff 6px, transparent 7px) 0 0/84px 22px, linear-gradient(var(--ink), var(--ink)) 0 10px/100% 2px no-repeat; animation:blink 1.6s steps(3) infinite; }
+@keyframes blink { to { background-position:84px 0, 84px 0, 84px 0, 0 10px; } }
+@media (prefers-reduced-motion:reduce) { .lights { animation:none; } }
+.pick { margin:18px 0 0; padding:12px 16px; background:var(--cream); color:var(--ink); font-weight:700; border-left:8px solid var(--red); border-radius:6px; max-width:34em; }
+.coach { margin:12px 0 0; padding:10px 12px; background:#ffe3a3; border-radius:6px; font-size:.95rem; }
+.staging { margin:0; padding:8px 20px; background:var(--gold); color:var(--ink); text-align:center; font-weight:700; }
+header, main, footer { max-width:1080px; margin:0 auto; padding:24px 20px; }
+header { display:grid; grid-template-columns:1fr 320px; gap:32px; align-items:center; }
+h1 { font-size:clamp(2.1rem, 6vw, 4rem); line-height:1.02; margin:0 0 16px; letter-spacing:-.02em; text-shadow:3px 3px 0 var(--red); text-wrap:balance; }
+h1 span { color:var(--gold); }
+h2 { font-size:1.6rem; margin:0 0 6px; }
+.lead { font-size:1.2rem; max-width:34em; margin:0; }
+.globe { margin:0; text-align:center; }
+.glass { position:relative; width:300px; height:300px; margin:0 auto; border-radius:50%; overflow:hidden; border:6px solid var(--cream);
+  background:radial-gradient(circle at 32% 26%, #3e7f9b, #14405a 55%, #0a2536); box-shadow:0 12px 0 -2px var(--red), 0 20px 0 0 var(--ink); }
+.glass canvas { position:absolute; inset:0; }
+#cat { position:absolute; inset:0; display:grid; place-content:center; margin:0; font:700 13px/1.15 ui-monospace, Menlo, Consolas, monospace; color:#fff; text-align:left; }
+figcaption { margin-top:34px; font-weight:700; min-height:3em; }
+section { margin-bottom:44px; }
+.board { display:grid; grid-template-columns:repeat(auto-fit, minmax(270px, 1fr)); gap:18px; }
+.card { background:var(--cream); color:var(--ink); padding:18px; border-radius:10px; border:3px dashed var(--red); outline:6px solid var(--cream); }
+.card h3 { margin:0 0 8px; font-size:1.15rem; }
+.stamp { display:inline-block; padding:3px 10px; border-radius:4px; font-weight:800; color:#fff; background:#555; }
+.stamp.yes { background:#0b6b3f; } .stamp.no { background:var(--red); }
+dl { display:grid; grid-template-columns:1fr auto; gap:4px 12px; margin:14px 0 0; }
+dt { color:#5b4637; } dd { margin:0; font-weight:700; text-align:right; font-variant-numeric:tabular-nums; }
+.why { margin:12px 0 0; padding-top:10px; border-top:2px dotted var(--red); font-size:.95rem; }
+.scroll { overflow-x:auto; background:var(--night); border-radius:10px; }
+table { border-collapse:collapse; width:100%; min-width:720px; } th, td { text-align:left; padding:10px 14px; border-bottom:1px solid #1d5a44; } th { color:var(--gold); }
+a { color:var(--gold); } .code { background:var(--night); padding:14px; border-radius:10px; overflow-x:auto; }
+.small { font-size:.9rem; } :focus-visible { outline:3px solid var(--gold); outline-offset:3px; }
+@media (max-width:760px) { header { grid-template-columns:1fr; } table { min-width:0; font-size:.88rem; } th, td { padding:10px 7px; } .code { white-space:pre-wrap; }
+  /* The cards above already show cost and history, so a phone keeps contender, verdict and evidence. */
+  th:nth-child(1), td:nth-child(1), th:nth-child(4), td:nth-child(4), th:nth-child(5), td:nth-child(5) { display:none; } }

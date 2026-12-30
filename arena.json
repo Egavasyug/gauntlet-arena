@@ -1,0 +1,10 @@
+{
+  "defaults": {"context_chars": 24000, "timeout": 120, "trial_timeout": 900, "max_total_tokens": 200000},
+  "contenders": [
+    {"name": "qwen3-8b-32k", "model": "artex-qwen3-8b", "base_url": "http://127.0.0.1:11434/v1", "no_think": true, "min_tps": 25, "price_per_million": {"in": 0, "out": 0, "basis": "own hardware; power not counted"}, "label": "Qwen3 8B, 32K window"},
+    {"name": "qwen3-8b", "model": "qwen3:8b", "base_url": "http://127.0.0.1:11434/v1", "no_think": true, "min_tps": 25, "price_per_million": {"in": 0, "out": 0, "basis": "own hardware; power not counted"}, "label": "Qwen3 8B, default window"},
+    {"name": "qwen3-1.7b", "model": "qwen3:1.7b", "base_url": "http://127.0.0.1:11434/v1", "no_think": true, "min_tps": 25, "price_per_million": {"in": 0, "out": 0, "basis": "own hardware; power not counted"}, "label": "Qwen3 1.7B, default window"}
+  ],
+  "daily_trials": 12,
+  "github": {}
+}
